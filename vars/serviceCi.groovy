@@ -28,7 +28,7 @@ def call(Map cfg) {
                 steps { sh 'bash ci/test.sh' }
             }
             stage('Build image') {
-                steps { buildCiImage(env.CI_IMAGE, cfg.dockerfile ?: 'Dockerfile') }
+                steps { buildCiImage(env.CI_IMAGE, cfg.dockerfile ?: 'Dockerfile', cfg.context ?: '.') }
             }
             stage('Publish image') {
                 when { expression { env.BRANCH_NAME == (cfg.releaseBranch ?: 'main') && !env.CHANGE_ID } }
